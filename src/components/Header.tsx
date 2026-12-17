@@ -1,93 +1,143 @@
+
 import { useEffect, useState } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+
+import { Menu, X, UserRound } from "lucide-react";
 import logo from "@/assets/aom.png";
-import { Navbar } from "./Navbar"; // Importa a navbar limpa que criámos
+
+import { Navbar } from "./Navbar";
+import { NAVIGATION, PORTAL_URL } from "../config/site";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mobileExposicoesOpen, setMobileExposicoesOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const closeMenu = () => setOpen(false);
+
+    window.addEventListener("hashchange", closeMenu);
+
+    return () => window.removeEventListener("hashchange", closeMenu);
   }, []);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all ${
-        scrolled ? "bg-background/85 backdrop-blur-md shadow-[0_1px_0_0_var(--color-border)]" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? "border-border bg-background/95 shadow-md backdrop-blur-md"
+          : "border-border/40 bg-background/95 backdrop-blur-md"
       }`}
     >
-      <div className="container-page flex h-16 items-center justify-between md:h-20">
-        <a href="#inicio" className="flex items-center gap-2.5 min-w-0">
-          <img src={logo} alt="Logo A.O. Montemorense" className="h-10 w-10 shrink-0 object-contain" />
-          <span className="flex flex-col leading-tight min-w-0">
-            <span className="font-display text-base font-bold text-foreground truncate">Associação Ornitológica Montemorense</span>
-            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">desde 2005</span>
-          </span>
-        </a>
+      {/* Primeira linha: logótipo e Área de Sócios */}
+      <div className="container-page flex min-h-20 items-center justify-between gap-4 py-3 lg:min-h-24">
 
-        {/* Navegação Desktop Modular */}
-        <Navbar />
+      
+<a
+  href="#/"
+  aria-label="AOM - Página inicial"
+  className="flex min-w-0 shrink-0 items-center gap-3"
+>
+  <img
+    src={logo}
+    alt="Logótipo da Associação Ornitológica Montemorense"
+    className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14 lg:h-16 lg:w-16"
+  />
 
-        <div className="flex items-center gap-2">
+  <span className="flex flex-col leading-tight">
+    <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg lg:text-xl">
+      Associação Ornitológica Montemorense
+    </span>
+
+    <span className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+      Desde 2005
+    </span>
+  </span>
+</a>
+
+
+        <div className="flex shrink-0 items-center gap-2">
+
           <a
-            href="#inscricao"
-            className="hidden sm:inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-soft)] hover:bg-primary-glow transition-colors"
+            href={PORTAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-5 lg:h-12 lg:px-6 lg:text-base"
           >
-            Inscrição
+            <UserRound className="h-5 w-5 shrink-0" />
+
+            <span className="hidden sm:inline">
+              Área de Sócios
+            </span>
+
+            <span className="sm:hidden">
+              Sócios
+            </span>
           </a>
+
+          {/* Menu móvel e tablet */}
           <button
-            aria-label="Abrir menu"
-            className="lg:hidden grid h-10 w-10 place-items-center rounded-full border border-border bg-background/80"
-            onClick={() => setOpen((v) => !v)}
+            type="button"
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            onClick={() => setOpen((value) => !value)}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-background text-foreground shadow-sm transition hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary 2xl:hidden"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
+
         </div>
       </div>
 
-      {/* Menu Mobile (Mantém-se simples e expansível) */}
+      {/* Segunda linha: navegação completa no computador */}
+      <div className="hidden border-t border-border/60 2xl:block">
+        <div className="container-page flex min-h-14 items-center justify-center">
+          <Navbar />
+        </div>
+      </div>
+
+      {/* Menu móvel e tablet */}
       {open && (
-        <div className="lg:hidden border-t border-border bg-background max-h-[85vh] overflow-y-auto">
-          <nav className="container-page flex flex-col py-4">
-            <a href="#inicio" onClick={() => setOpen(false)} className="py-3 text-base font-medium text-foreground/85 border-b border-border/60">Início</a>
-            <a href="#associacao" onClick={() => setOpen(false)} className="py-3 text-base font-medium text-foreground/85 border-b border-border/60">A Associação</a>
-            <a href="#atividades" onClick={() => setOpen(false)} className="py-3 text-base font-medium text-foreground/85 border-b border-border/60">Atividades</a>
-
-            {/* Exposições Mobile com Dropdown */}
-            <div className="border-b border-border/60 py-3">
-              <button
-                onClick={() => setMobileExposicoesOpen(!mobileExposicoesOpen)}
-                className="flex items-center justify-between w-full text-base font-medium text-foreground/85"
+        <div
+          id="menu-mobile"
+          className="border-t border-border bg-background shadow-lg 2xl:hidden"
+        >
+          <nav
+            aria-label="Navegação móvel"
+            className="container-page flex max-h-[75vh] flex-col overflow-y-auto py-3"
+          >
+            {NAVIGATION.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="border-b border-border/60 py-4 text-base font-semibold text-foreground transition hover:text-primary last:border-0"
               >
-                <span>Exposições</span>
-                <ChevronDown className={`h-4 w-4 transition-transform ${mobileExposicoesOpen ? "rotate-180" : ""}`} />
-              </button>
-              
-              {mobileExposicoesOpen && (
-                <div className="flex flex-col pl-4 mt-2 space-y-2 border-l-2 border-primary/30">
-                  <a href="#exposicao-2026" onClick={() => setOpen(false)} className="py-2 text-sm text-foreground/70">Exposição 2026 (Atual)</a>
-                  <a href="#exposicao-2025" onClick={() => setOpen(false)} className="py-2 text-sm text-foreground/70">Exposição 2025</a>
-                  <a href="#exposicao-2024" onClick={() => setOpen(false)} className="py-2 text-sm text-foreground/70">Exposição 2024</a>
-                  <a href="#exposicao-2023" onClick={() => setOpen(false)} className="py-2 text-sm text-foreground/70">Exposição 2023</a>
-                </div>
-              )}
-            </div>
-
-            <a href="#criacao" onClick={() => setOpen(false)} className="py-3 text-base font-medium text-foreground/85 border-b border-border/60">Criação</a>
-            <a href="#biblioteca" onClick={() => setOpen(false)} className="py-3 text-base font-medium text-foreground/85 border-b border-border/60">Biblioteca</a>
-            <a href="#contactos" onClick={() => setOpen(false)} className="py-3 text-base font-medium text-foreground/85 border-b border-border/60">Contactos</a>
+                {item.label}
+              </a>
+            ))}
 
             <a
-              href="#inscricao"
+              href={PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-4 inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+              className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3.5 text-base font-bold text-primary-foreground transition hover:bg-primary/90"
             >
-              Inscrição de Sócios
+              <UserRound className="h-5 w-5" />
+              Área de Sócios
             </a>
           </nav>
         </div>

@@ -22,7 +22,7 @@ export const EXPOSICOES_HISTORICO: Exposicao[] = [
   {
     ano: 2026,
     titulo: "1ª Exposição Nacional Ornitológica - MorAves 2026",
-    status: "atual",
+    status: "concluida",
     subtitulo: "1ª Exposição Nacional Ornitológica",
     datas: "21 a 22 de Novembro de 2026",
     horario: "Sábado: 10h - 18h | Domingo: 10h - 13h",
