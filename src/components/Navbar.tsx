@@ -1,81 +1,21 @@
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 
-// Estrutura organizada para gerir links simples e menus com dropdowns
-const NAV_ITEMS = [
-  { label: "Início", href: "#inicio" },
-  { label: "A Associação", href: "#associacao" },
-  { 
-    label: "Atividades", 
-    href: "#atividades",
-    dropdown: [
-      { label: "Feira da Luz 2026 (Próxima)", href: "#atividades", badge: "Destaque" },
-      { label: "Mostras e Cedências Mensais", href: "#atividades" },
-    ]
-  },
-  { label: "Anilhas & Quotas", href: "#anilhas" },
-  { 
-    label: "Exposições", 
-    href: "#exposicoes",
-    dropdown: [
-      { label: "Exposição 2026 (Atual)", href: "#exposicao-2026", badge: "Novo" },
-    ]
-  },
-  { label: "Contactos", href: "#contactos" },
-];
+import { NAVIGATION } from "../config/site";
 
 export function Navbar() {
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-
   return (
-    <nav className="hidden lg:flex items-center gap-6">
-      {NAV_ITEMS.map((item) => {
-        const hasDropdown = Boolean(item.dropdown && item.dropdown.length > 0);
-        const isOpen = activeDropdown === item.label;
-
-        return (
-          <div
-            key={item.label}
-            className="relative py-2"
-            onMouseEnter={() => hasDropdown && setActiveDropdown(item.label)}
-            onMouseLeave={() => hasDropdown && setActiveDropdown(null)}
-          >
-            <a
-              href={item.href}
-              className="flex items-center gap-1 text-sm font-medium text-foreground/75 hover:text-primary transition-colors"
-            >
-              {item.label}
-              {hasDropdown && (
-                <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
-              )}
-            </a>
-
-            {/* Caixa do Dropdown */}
-            {hasDropdown && isOpen && item.dropdown && (
-              <div className="absolute top-full left-0 w-64 rounded-xl bg-background/95 backdrop-blur-xl border border-border shadow-xl py-2 flex flex-col z-50 animate-in fade-in slide-in-from-top-2">
-                <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/60 mb-1">
-                  {item.label === "Atividades" ? "Agenda & Eventos" : "Histórico"}
-                </div>
-                {item.dropdown.map((sub) => (
-                  <a
-                    key={sub.label}
-                    href={sub.href}
-                    onClick={() => setActiveDropdown(null)}
-                    className="px-4 py-2 text-xs text-foreground/80 hover:text-primary hover:bg-muted/50 transition flex items-center justify-between"
-                  >
-                    <span>{sub.label}</span>
-                    {sub.badge && (
-                      <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[9px] text-primary font-semibold">
-                        {sub.badge}
-                      </span>
-                    )}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        );
-      })}
+    <nav
+      aria-label="Navegação principal"
+      className="flex w-full items-center justify-center gap-8"
+    >
+      {NAVIGATION.map((item) => (
+        <a
+          key={item.href}
+          href={item.href}
+          className="whitespace-nowrap py-3 text-base font-bold text-foreground transition-colors hover:text-primary"
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
   );
 }

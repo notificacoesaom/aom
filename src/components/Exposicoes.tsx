@@ -1,82 +1,148 @@
-import { useEffect, useState } from "react";
-import { CalendarDays, MapPin, Clock } from "lucide-react";
+import {
+  CalendarDays,
+  MapPin,
+  Clock,
+  CheckCircle2,
+  ArrowDown,
+} from "lucide-react";
 
-// Importa as tuas imagens aqui (garante que os nomes dos ficheiros estão corretos na pasta src/assets)
-import cartazImg from "@/assets/cartaz.jpeg"; 
+import cartazImg from "@/assets/cartaz.jpeg";
 import logoImg from "@/assets/logo-exposicao.png";
 
-const TARGET = new Date("2026-11-21T09:00:00").getTime();
-
-function useCountdown(target: number) {
-  const compute = () => {
-    const diff = Math.max(0, target - Date.now());
-    return {
-      dias: Math.floor(diff / 86400000),
-      horas: Math.floor((diff / 3600000) % 24),
-      minutos: Math.floor((diff / 60000) % 60),
-      segundos: Math.floor((diff / 1000) % 60),
-    };
-  };
-  const [t, setT] = useState(compute);
-  useEffect(() => {
-    const id = setInterval(() => setT(compute()), 1000);
-    return () => clearInterval(id);
-  }, [target]);
-  return t;
-}
-
 export default function Exposicoes() {
-  const t = useCountdown(TARGET);
-  const cells = [
-    { v: t.dias, l: "Dias" },
-    { v: t.horas, l: "Horas" },
-    { v: t.minutos, l: "Minutos" },
-    { v: t.segundos, l: "Segundos" },
-  ];
+  const irParaDetalhes = () => {
+    const destino = document.getElementById("exposicao-2026");
+
+    destino?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   return (
-    <section id="exposicoes" className="relative overflow-hidden py-24 bg-[oklch(0.22_0.04_160)] text-white">
-      <div className="container-page">
-        
-        {/* Layout em Grid: Cartaz à esquerda, Conteúdo à direita */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          
-          {/* Coluna do Cartaz */}
-          <div className="w-full">
-            <img src={cartazImg} alt="Cartaz MorAves 2026" className="rounded-xl shadow-2xl w-full h-auto object-cover" />
+    <section
+      id="exposicoes"
+      aria-labelledby="titulo-exposicao"
+      className="relative overflow-hidden bg-[oklch(0.22_0.04_160)] py-14 text-white sm:py-18 md:py-24"
+    >
+      <div className="container-page relative z-10">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+
+          {/* Cartaz da exposição */}
+          <div className="mx-auto w-full max-w-xl">
+            <img
+              src={cartazImg}
+              alt="Cartaz oficial da primeira Exposição Ornitológica MorAves 2026"
+              className="h-auto w-full rounded-2xl object-contain shadow-2xl"
+              fetchPriority="high"
+            />
           </div>
 
-          {/* Coluna da Informação */}
-          <div>
-            <div className="flex items-center gap-4 mb-6">
-               <img src={logoImg} alt="Logo MorAves" className="h-20 w-20 object-contain" />
-               <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">1ª Exposição Nacional Ornitológica</span>
-                  <h2 className="font-display text-4xl font-bold">MorAves 2026</h2>
-               </div>
+          {/* Informação da exposição */}
+          <div className="mx-auto w-full max-w-2xl">
+
+            {/* Identificação */}
+            <div className="mb-7 flex items-center gap-4 sm:gap-5">
+              <img
+                src={logoImg}
+                alt="Logótipo MorAves"
+                className="h-16 w-16 shrink-0 object-contain sm:h-24 sm:w-24"
+              />
+
+              <div>
+                <span className="mb-1 block text-sm font-bold uppercase tracking-[0.16em] text-white/75 sm:text-base">
+                  Exposição Ornitológica
+                </span>
+
+                <h1
+                  id="titulo-exposicao"
+                  className="font-display text-4xl font-bold leading-tight sm:text-5xl md:text-6xl"
+                >
+                  MorAves 2026
+                </h1>
+              </div>
             </div>
 
-            <div className="space-y-4 text-sm text-white/85">
-              <span className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-primary-glow" /> 21 – 22 Novembro 2026
-              </span>
-              <span className="flex items-center gap-2">
-                <Clock className="h-5 w-5 text-primary-glow" /> Sábado: 10h-18h · Domingo: 10h-13h
-              </span>
-              <span className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary-glow" /> Pavilhão do Parque das Feiras · Montemor-O-Novo
+            {/* Estado da edição */}
+            <div className="mb-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-base font-semibold text-white ring-1 ring-white/20">
+                <CheckCircle2
+                  className="h-5 w-5 shrink-0 text-primary-glow"
+                  aria-hidden="true"
+                />
+                Edição concluída
               </span>
             </div>
 
-            {/* Contagem Decrescente */}
-            <div className="mt-10 grid grid-cols-4 gap-3 max-w-lg">
-              {cells.map((c) => (
-                <div key={c.l} className="rounded-xl bg-white/10 p-3 text-center backdrop-blur-sm">
-                  <div className="font-display text-2xl font-bold tabular-nums">{String(c.v).padStart(2, "0")}</div>
-                  <div className="text-[9px] uppercase tracking-wider text-white/60">{c.l}</div>
+            {/* Descrição */}
+            <p className="max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
+              A primeira Exposição Ornitológica MorAves, organizada pela
+              Associação Ornitológica Montemorense. Consulte abaixo os
+              detalhes, o regulamento e o registo fotográfico desta edição.
+            </p>
+
+            {/* Informação essencial */}
+            <div className="mt-9 space-y-6 text-base leading-relaxed text-white/90 sm:text-lg">
+
+              <div className="flex items-start gap-4">
+                <CalendarDays
+                  className="mt-1 h-6 w-6 shrink-0 text-primary-glow"
+                  aria-hidden="true"
+                />
+                <div>
+                  <span className="font-semibold text-white">
+                    Data
+                  </span>
+                  <p>21 e 22 de novembro de 2026</p>
                 </div>
-              ))}
+              </div>
+
+              <div className="flex items-start gap-4">
+                <Clock
+                  className="mt-1 h-6 w-6 shrink-0 text-primary-glow"
+                  aria-hidden="true"
+                />
+                <div>
+                  <span className="font-semibold text-white">
+                    Horário
+                  </span>
+                  <p>
+                    Consulte os horários completos nos detalhes da exposição.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <MapPin
+                  className="mt-1 h-6 w-6 shrink-0 text-primary-glow"
+                  aria-hidden="true"
+                />
+                <div>
+                  <span className="font-semibold text-white">
+                    Local
+                  </span>
+                  <p>
+                    Pavilhão do Parque das Feiras, Montemor-o-Novo
+                  </p>
+                </div>
+              </div>
+
             </div>
+
+            {/* Botão para os detalhes */}
+            <button
+              type="button"
+              onClick={irParaDetalhes}
+              className="mt-10 inline-flex w-full items-center justify-center gap-3 rounded-full border border-white/40 px-6 py-4 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[oklch(0.22_0.04_160)] sm:w-auto sm:text-lg"
+            >
+              Ver informação da exposição
+
+              <ArrowDown
+                className="h-5 w-5"
+                aria-hidden="true"
+              />
+            </button>
+
           </div>
         </div>
       </div>

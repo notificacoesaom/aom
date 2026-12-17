@@ -1,158 +1,107 @@
+
 import heroImg from "@/assets/hero-birds.jpg";
-import cartazImg from "@/assets/cartaz.jpeg"; // O teu cartaz real
-import { ArrowRight, Leaf, Calendar, ExternalLink, X, MapPin, Clock } from "lucide-react";
-import { useState } from "react";
-import { EXPOSICOES_HISTORICO } from "@/data/exposicoesData";
+
+import {
+  ArrowRight,
+  Leaf,
+  Bird,
+} from "lucide-react";
 
 export default function Hero() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  
-  // Puxa automaticamente os dados da exposição atual (2026)
-  const expoAtual = EXPOSICOES_HISTORICO.find(e => e.ano === 2026) || EXPOSICOES_HISTORICO[0];
-
   return (
-    <section id="inicio" className="relative min-h-[92vh] w-full overflow-hidden flex items-center">
+    <section
+      id="inicio"
+      aria-labelledby="hero-title"
+      className="relative flex min-h-[78vh] w-full items-center overflow-hidden bg-[oklch(0.16_0.04_155)] text-white md:min-h-[85vh]"
+    >
+
+      {/* Fotografia de fundo */}
       <img
         src={heroImg}
-        alt="Canários em ambiente natural ao amanhecer"
-        className="absolute inset-0 h-full w-full object-cover"
+        alt="Aves em ambiente natural"
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
+
+      {/* Sobreposição para melhorar a leitura */}
       <div
         className="absolute inset-0"
-        style={{ background: "var(--gradient-hero)" }}
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(8,28,19,0.88) 0%, rgba(8,28,19,0.70) 48%, rgba(8,28,19,0.30) 100%)",
+        }}
+        aria-hidden="true"
       />
-      
-      <div className="relative container-page py-20 md:py-32 w-full">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          
-          {/* COLUNA ESQUERDA */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-background/15 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-white backdrop-blur-md ring-1 ring-white/20">
-              <Leaf className="h-3.5 w-3.5" /> Associação Ornitológica Montemorense
+
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10"
+        aria-hidden="true"
+      />
+
+      {/* Conteúdo */}
+      <div className="container-page relative z-10 w-full py-20 sm:py-24 md:py-32">
+
+        <div className="max-w-4xl">
+
+          {/* Identificação da associação */}
+          <div className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-black/20 px-5 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white shadow-lg backdrop-blur-md sm:text-base">
+
+            <Leaf className="h-5 w-5 shrink-0 text-primary-glow" />
+
+            <span>
+              Associação Ornitológica Montemorense
             </span>
-            
-            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] text-white sm:text-5xl md:text-6xl">
-              Preservar, criar e celebrar a ornitologia em Montemor.
-            </h1>
-            
-            <p className="mt-6 text-base text-white/85 sm:text-lg">
-              Uma comunidade dedicada ao anilhamento oficial, à criação responsável e à
-              partilha de conhecimento entre criadores amadores e profissionais.
-            </p>
-            
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="#inscricao"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary shadow-[var(--shadow-soft)] hover:bg-white/90 transition"
-              >
-                Ser Sócio <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#sobre"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition"
-              >
-                Conhecer a Associação
-              </a>
-            </div>
+
           </div>
 
-          {/* COLUNA DIREITA: Cartaz Real & Informações do MorAves 2026 */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            
-            <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-md ring-1 ring-white/20 shadow-xl">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-white/95">
-                  {expoAtual.titulo}
-                </span>
-                <span className="rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold text-white">
-                  2026
-                </span>
-              </div>
-              
-              {/* Miniatura do Cartaz Real */}
-              <div 
-                className="relative overflow-hidden rounded-xl bg-black/40 aspect-[3/4] max-h-[360px] flex items-center justify-center group cursor-pointer border border-white/10 mb-4"
-                onClick={() => setIsModalOpen(true)}
-              >
-                <img
-                  src={cartazImg}
-                  alt="Cartaz MorAves 2026"
-                  className="h-full w-full object-contain transition duration-300 group-hover:scale-105 p-1"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition flex items-end p-4">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsModalOpen(true);
-                    }}
-                    className="text-xs font-semibold text-white flex items-center gap-1.5 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg backdrop-blur-md transition w-full justify-center shadow-lg cursor-pointer"
-                  >
-                    Ver cartaz completo <ExternalLink className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
+          {/* Título principal */}
+          <h1
+            id="hero-title"
+            className="mt-8 max-w-4xl font-display text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+          >
+            Preservar, criar e celebrar a ornitologia em Montemor.
+          </h1>
 
-              {/* Detalhes rápidos extraídos do cartaz */}
-              <div className="space-y-2 text-xs text-white/90 bg-black/20 p-3 rounded-xl border border-white/10">
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-primary shrink-0" />
-                  <span className="font-semibold">{expoAtual.datas}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-primary shrink-0" />
-                  <span>{expoAtual.horario}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-primary shrink-0" />
-                  <span>{expoAtual.local}</span>
-                </div>
-              </div>
+          {/* Descrição */}
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/95 sm:text-xl md:text-2xl">
+            Uma comunidade dedicada à ornitologia, à criação responsável de aves e à partilha de conhecimento entre associados.
+          </p>
 
-            </div>
+          {/* Botões */}
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+
+            <a
+              href="#/contactos"
+              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-white px-8 py-4 text-base font-bold text-primary shadow-xl transition duration-200 hover:-translate-y-1 hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary sm:text-lg"
+            >
+              Ser Sócio
+
+              <ArrowRight className="h-5 w-5" />
+            </a>
+
+            <a
+              href="#/associacao"
+              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-white/70 bg-black/15 px-8 py-4 text-base font-bold text-white shadow-lg backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary sm:text-lg"
+            >
+              <Bird className="h-5 w-5" />
+
+              Conhecer a Associação
+            </a>
+
+          </div>
+
+          {/* Identificação complementar */}
+          <div className="mt-12 flex items-center gap-3 text-sm font-medium text-white/80 sm:text-base">
+
+            <span className="h-px w-10 bg-white/60" />
+
+            Ornitologia, dedicação e comunidade no Alentejo
 
           </div>
 
         </div>
+
       </div>
-
-      {/* MODAL / POPUP DO CARTAZ COMPLETO */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
-          <div className="relative max-w-2xl w-full bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-white/15 p-5 flex flex-col items-center">
-            
-            <div className="w-full flex items-center justify-between mb-3 pb-2 border-b border-white/15">
-              <h3 className="text-base font-bold text-white">1ª Exposição Nacional Ornitológica - MorAves 2026</h3>
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="rounded-full bg-white/10 p-2 text-white hover:bg-white/20 transition cursor-pointer"
-                aria-label="Fechar"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            
-            <div className="relative w-full h-[70vh] flex items-center justify-center bg-black/50 rounded-xl p-2 border border-white/10">
-              <img
-                src={cartazImg}
-                alt="Cartaz MorAves 2026 Completo"
-                className="max-h-full max-w-full object-contain rounded-lg shadow-lg"
-              />
-            </div>
-            
-            <div className="mt-4 flex justify-between items-center w-full pt-2 border-t border-white/15 text-xs text-white/80">
-              <span>Organização: Associação Ornitológica Montemorense</span>
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="rounded-xl bg-primary px-6 py-2 font-semibold text-white hover:opacity-90 transition shadow-md cursor-pointer"
-              >
-                Fechar
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
     </section>
   );
 }
