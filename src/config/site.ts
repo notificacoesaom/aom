@@ -5,7 +5,7 @@
  * o domínio, o servidor Ubuntu e o Cloudflare Tunnel.
  */
 export const PORTAL_URL =
-  import.meta.env.VITE_PORTAL_URL || "https://beautifully-developer-assessing-conditional.trycloudflare.com";
+  import.meta.env.VITE_PORTAL_URL || "https://legend-frankfurt-having-wma.trycloudflare.com";
 
 export const NAVIGATION = [
   { label: "Início", href: "#/" },
