@@ -24,7 +24,6 @@ Desde a sua fundação, a AOM tem procurado constituir-se como um espaço de enc
 Mais de duas décadas após a sua fundação, a Associação assume uma nova etapa de desenvolvimento, assente na modernização da sua estrutura organizacional, na formação dos associados, na dinamização de eventos, no estabelecimento de parcerias e numa maior abertura à comunidade.
 A realização da primeira Exposição Ornitológica Nacional MorAves 2026 constitui um marco importante neste percurso, reforçando a afirmação da Associação no panorama ornitológico nacional e contribuindo para a promoção de Montemor-o-Novo e do Alentejo enquanto territórios de valorização da ornitologia.
 Honrando o legado dos seus fundadores, a AOM olha para o futuro com ambição, espírito de cooperação e vontade de continuar a crescer, preservando a essência associativa que esteve na sua origem.
-
             </p>
           </div>
         </section>
@@ -51,11 +50,9 @@ Honrando o legado dos seus fundadores, a AOM olha para o futuro com ambição, e
               </h3>
 
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Promover a ornitologia e a atividade associativa.
-              </p>
-
-              <p className="mt-3 text-sm italic text-muted-foreground/70">
-                Texto oficial a aguardar.
+               Promover, desenvolver e valorizar a ornitologia nas suas diferentes vertentes, incentivando uma criação de aves ética, responsável e sustentada em conhecimentos técnicos e científicos, tendo como princípios fundamentais o respeito e o bem-estar animal.
+A Associação Ornitológica Montemorense assume o compromisso de apoiar os seus associados, fomentar a partilha de conhecimentos e experiências, proporcionar oportunidades de formação e dinamizar iniciativas que contribuam para a qualidade da criação, a divulgação da ornitologia e o fortalecimento do movimento associativo.
+Pretende igualmente contribuir para a sensibilização da comunidade, em particular das gerações mais jovens, para o respeito pelas aves, pela natureza e pela biodiversidade, promovendo a educação ambiental e a cidadania responsável.
               </p>
             </div>
 
@@ -68,11 +65,9 @@ Honrando o legado dos seus fundadores, a AOM olha para o futuro com ambição, e
               </h3>
 
               <p className="text-lg text-muted-foreground leading-relaxed">
-                A identidade e os objetivos futuros da associação.
-              </p>
-
-              <p className="mt-3 text-sm italic text-muted-foreground/70">
-                Texto oficial a aguardar.
+               Ser uma associação de referência no panorama ornitológico regional e nacional, reconhecida pela qualidade das suas iniciativas, pelo dinamismo dos seus associados, pela competência técnica, pela inovação e pelo compromisso com o bem-estar animal.
+Ambicionamos construir uma associação moderna, participativa, inclusiva e sustentável, capaz de valorizar a experiência dos criadores, acolher novos associados, estabelecer redes de cooperação nacionais e internacionais e contribuir para a divulgação da ornitologia.
+Pretendemos, ainda, afirmar Montemor-o-Novo e o Alentejo como territórios de referência na promoção da atividade ornitológica, através da organização de exposições, encontros, iniciativas formativas e projetos de envolvimento comunitário.
               </p>
             </div>
 
@@ -85,11 +80,17 @@ Honrando o legado dos seus fundadores, a AOM olha para o futuro com ambição, e
               </h3>
 
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Os princípios e valores que representam a associação.
-              </p>
+               A identidade da Associação Ornitológica Montemorense assenta num conjunto de valores que orientam a sua atuação, as suas decisões e a relação com os associados e com a comunidade.
+Paixão pela ornitologia — Valorizar o gosto pelas aves e o conhecimento das suas características, promovendo a ornitologia enquanto atividade de interesse associativo, cultural, educativo e científico.
+Ética, responsabilidade e bem-estar animal — Promover práticas de criação responsáveis, garantindo o respeito pelas necessidades das aves, pela sua saúde e pelo seu bem-estar, em conformidade com a legislação aplicável.
+Associativismo, união e companheirismo — Cultivar relações de amizade, solidariedade, respeito mútuo e entreajuda, reconhecendo que o crescimento da Associação depende do envolvimento e do contributo de todos.
+Conhecimento e aprendizagem contínua — Incentivar a formação, a atualização de conhecimentos técnicos e científicos e a partilha de experiências entre criadores, valorizando a aprendizagem intergeracional.
+Qualidade e excelência — Incentivar a melhoria contínua das práticas de criação, a valorização do mérito dos associados e a qualidade das atividades e eventos promovidos pela Associação.
+Transparência e integridade — Assegurar uma gestão associativa responsável, participativa e transparente, pautada pela honestidade, pelo rigor e pelo respeito pelos compromissos assumidos.
+Cooperação e abertura à comunidade — Fortalecer as relações com associações congéneres, federações, autarquias, instituições educativas e outros parceiros, promovendo a inclusão e o envolvimento da comunidade.
+Inovação e sustentabilidade — Modernizar os processos organizacionais, utilizar responsavelmente os recursos e desenvolver estratégias que garantam a continuidade e o crescimento sustentável da Associação.
+Identidade e valorização do território — Honrar a história da Associação e as suas raízes montemorenses, contribuindo para a valorização do património associativo e para a projeção de Montemor-o-Novo e do Alentejo.
 
-              <p className="mt-3 text-sm italic text-muted-foreground/70">
-                Texto oficial a aguardar.
               </p>
             </div>
 
