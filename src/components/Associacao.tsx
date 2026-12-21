@@ -114,9 +114,8 @@ export default function Associacao() {
 
             <p>
               De acordo com os registos históricos da Associação, os primeiros
-              estatutos foram elaborados pelos sócios fundadores João José
-              Neves Serrano, Nuno Miguel, Fernando Casa Branca, Custódio Agua
-              Mel, Alvito e Laranjo. Foram também os fundadores que, através de
+              estatutos foram elaborados pelos sócios fundadores.
+              Foram também os fundadores que, através de
               um processo participado de apresentação e seleção de propostas,
               escolheram o emblema representativo da Associação.
             </p>
