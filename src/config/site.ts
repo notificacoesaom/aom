@@ -5,7 +5,7 @@
  * o domínio, o servidor Ubuntu e o Cloudflare Tunnel.
  */
 export const PORTAL_URL =
-  import.meta.env.VITE_PORTAL_URL || "https://detroit-pickup-archives-areas.trycloudflare.com";
+  import.meta.env.VITE_PORTAL_URL || "https://attend-distributor-medline-lead.trycloudflare.com";
 
 export const NAVIGATION = [
   { label: "Início", href: "#/" },
