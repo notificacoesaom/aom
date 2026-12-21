@@ -17,13 +17,14 @@ export default function Associacao() {
 
           <div className="max-w-4xl">
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              Fundada em 2005, a Associação Ornitológica Montemorense nasceu
-              da vontade de...
-            </p>
+              A Associação Ornitológica Montemorense (AOM) nasceu a 4 de outubro de 2005, da vontade de um grupo de criadores de aves, maioritariamente dedicados à criação de canários, que partilhavam a mesma paixão pela ornitologia e o desejo de criar uma estrutura associativa que promovesse a união, a cooperação e a partilha de conhecimentos entre criadores.
+Nesse dia, no Cartório Notarial de Montemor-o-Novo, foi assinada a escritura de constituição da Associação, dando início a um projeto que viria a contribuir para a dinamização e valorização da atividade ornitológica no concelho.
+De acordo com os registos históricos da Associação, os primeiros estatutos foram elaborados pelos sócios fundadores João José Neves Serrano, Nuno Miguel, Fernando Casa Branca, Custódio Agua Mel, Alvito e Laranjo. Foram também os fundadores que, através de um processo participado de apresentação e seleção de propostas, escolheram o emblema representativo da Associação.
+Desde a sua fundação, a AOM tem procurado constituir-se como um espaço de encontro, convívio, aprendizagem e partilha de experiências entre criadores e amantes de aves, beneficiando do apoio da Câmara Municipal de Montemor-o-Novo, nomeadamente através da cedência de instalações para o funcionamento da sua sede.
+Mais de duas décadas após a sua fundação, a Associação assume uma nova etapa de desenvolvimento, assente na modernização da sua estrutura organizacional, na formação dos associados, na dinamização de eventos, no estabelecimento de parcerias e numa maior abertura à comunidade.
+A realização da primeira Exposição Ornitológica Nacional MorAves 2026 constitui um marco importante neste percurso, reforçando a afirmação da Associação no panorama ornitológico nacional e contribuindo para a promoção de Montemor-o-Novo e do Alentejo enquanto territórios de valorização da ornitologia.
+Honrando o legado dos seus fundadores, a AOM olha para o futuro com ambição, espírito de cooperação e vontade de continuar a crescer, preservando a essência associativa que esteve na sua origem.
 
-            <p className="mt-4 text-sm italic text-muted-foreground/70">
-              A história da associação será atualizada com o texto oficial
-              a disponibilizar pela Direção.
             </p>
           </div>
         </section>
