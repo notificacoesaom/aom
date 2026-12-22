@@ -5,7 +5,7 @@
  * o domínio, o servidor Ubuntu e o Cloudflare Tunnel.
  */
 export const PORTAL_URL =
-  import.meta.env.VITE_PORTAL_URL || "https://attend-distributor-medline-lead.trycloudflare.com";
+  import.meta.env.VITE_PORTAL_URL || "portal.aomontemorense.pt";
 
 export const NAVIGATION = [
   { label: "Início", href: "#/" },
