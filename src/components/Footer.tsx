@@ -235,7 +235,7 @@ export default function Footer() {
 
       </div>
 
-      {/* Copyright */}
+      {/* Copyright e desenvolvimento */}
       <div className="border-t border-primary-foreground/15">
 
         <div className="container-page flex flex-col gap-3 py-6 text-sm opacity-80 sm:flex-row sm:items-center sm:justify-between">
@@ -249,6 +249,15 @@ export default function Footer() {
             NIPC 507 500 474
           </span>
 
+        </div>
+
+        <div className="border-t border-primary-foreground/10">
+          <div className="container-page py-4 text-center text-xs opacity-65">
+            Desenvolvimento e manutenção da plataforma digital:{" "}
+            <span className="font-semibold opacity-100">
+              Daniel Teixeira · Sócio n.º 148
+            </span>
+          </div>
         </div>
 
       </div>
