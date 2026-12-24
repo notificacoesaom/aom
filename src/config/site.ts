@@ -1,11 +1,11 @@
+
 /**
  * Endereço público do Portal do Sócio.
- * Pode ser definido através da variável VITE_PORTAL_URL no ambiente de publicação.
- * O endereço abaixo é o subdomínio planeado; só ficará funcional depois de configurar
- * o domínio, o servidor Ubuntu e o Cloudflare Tunnel.
+ * Pode ser definido através da variável VITE_PORTAL_URL
+ * no ambiente de publicação.
  */
 export const PORTAL_URL =
-  import.meta.env.VITE_PORTAL_URL || "portal.aomontemorense.pt";
+  import.meta.env.VITE_PORTAL_URL || "https://portal.aomontemorense.pt";
 
 export const NAVIGATION = [
   { label: "Início", href: "#/" },
